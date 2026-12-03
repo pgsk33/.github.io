@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glyph Museum | Opening Google Play&hellip;</title>
+    <meta name="description" content="Redirecting to the Glyph Museum listing on Google Play.">
+
+    <!-- Pure redirect page — nothing here should ever be indexed, and it is
+         deliberately NOT listed in sitemap.xml. -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+
+    <!-- FAILSAFE 1 — meta refresh. Works with JavaScript disabled and fires
+         even if the script below is blocked. Kept at 0s so it is the fastest
+         path for no-JS visitors. -->
+    <meta http-equiv="refresh" content="0; url=https://play.google.com/store/apps/details?id=com.pauwma.glyphmuseum&referrer=utm_source%3Dnostreamdothubapp">
+
+    <!-- FAILSAFE 2 — location.replace() before render, so the page never
+         flashes and the redirect leaves no extra history entry (back button
+         returns to wherever the visitor came from). Same pattern as
+         adservice/nclock.html. -->
+    <script>
+        (function () {
+            try {
+                window.location.replace('https://play.google.com/store/apps/details?id=com.pauwma.glyphmuseum&referrer=utm_source%3Dnostreamdothubapp');
+            } catch (e) {
+                /* Swallowed on purpose: the meta refresh and the manual button
+                   below both still get the visitor there. */
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="../../stylesheet.css">
+
+    <style>
+        /* =========================================================
+           GLYPH MUSEUM REDIRECT  (/redirect/glyphmuseum/)
+           Everything visible here is a fallback: it is only ever seen
+           if both redirects above fail. No marketing content, just a
+           manual escape hatch.
+           ========================================================= */
+
+        .rd-stage {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            gap: 1.2rem;
+        }
+
+        .rd-eyebrow {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+        }
+
+        .rd-eyebrow::before {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            box-shadow: 0 0 8px var(--accent-color);
+            margin-right: 0.6rem;
+            vertical-align: middle;
+        }
+
+        .rd-stage h1 {
+            font-size: clamp(1.6rem, 6vw, 2.4rem);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .rd-stage p {
+            max-width: 42ch;
+            color: var(--text-muted);
+        }
+
+        .rd-url {
+            font-size: 0.7rem;
+            color: var(--text-soft);
+            word-break: break-all;
+            max-width: 90vw;
+        }
+
+        .rd-alt {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-soft);
+        }
+
+        .rd-alt a {
+            color: var(--text-soft);
+        }
+
+        .rd-alt a:hover {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <main class="rd-stage">
+        <span class="rd-eyebrow">Redirecting</span>
+        <h1>Glyph Museum<span class="accent">.</span></h1>
+        <p>
+            Taking you to Google Play&hellip; If nothing happens, tap the button below.
+        </p>
+
+        <!-- FAILSAFE 3 — manual button. The one thing that always works. -->
+        <a id="rd-link"
+           href="https://play.google.com/store/apps/details?id=com.pauwma.glyphmuseum&referrer=utm_source%3Dnostreamdothubapp"
+           class="btn" style="font-size: 1.1rem; padding: 1rem 2rem;">
+            Open Google Play
+        </a>
+
+        <!-- FAILSAFE 4 — market:// scheme, for the rare Android setup where the
+             https listing does not hand off to the Play app. Dead on desktop,
+             so it stays a small secondary link. -->
+        <p class="rd-alt">
+            Still stuck? <a href="market://details?id=com.pauwma.glyphmuseum&referrer=utm_source%3Dnostreamdothubapp">Open in the Play Store app</a>
+        </p>
+
+        <!-- FAILSAFE 5 — the plain URL, readable and copyable if every link
+             above is broken (in-app browser with no handler, etc.). -->
+        <p class="rd-url">play.google.com/store/apps/details?id=com.pauwma.glyphmuseum</p>
+    </main>
+</div>
+
+<!-- FAILSAFE 6 — second attempt after render. If location.replace() in <head>
+     was blocked (some in-app webviews drop pre-render navigation) and the meta
+     refresh never fired, try once more, then give up and leave the button. -->
+<script>
+    (function () {
+        var target = document.getElementById('rd-link').href;
+        setTimeout(function () {
+            try {
+                window.location.href = target;
+            } catch (e) { /* fall back to the visible button */ }
+        }, 2500);
+    })();
+</script>
+</body>
+</html>

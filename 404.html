@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found | nostream dev</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#f5f5f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
+    <!-- Shared-Design-Links: /d, /d/, /d/irgendwas landen alle auf der
+         Design-Seite. Der Server sieht den Teil hinter '#' nie, also sehen
+         für ihn alle geteilten Links gleich aus — das Routing muss deshalb
+         hier im Browser passieren. Das Fragment wird dabei mitgenommen.
+         Läuft vor dem Rendern, damit die 404-Seite nicht kurz aufblitzt. -->
+    <script>
+        (function () {
+            const path = window.location.pathname || '';
+            if (/^\/d(\/|$)/i.test(path)) {
+                window.location.replace('/d/' + window.location.search + window.location.hash);
+            }
+        })();
+    </script>
+
+    <!-- 404.html wird für beliebige Pfadtiefen ausgeliefert, deshalb überall
+         absolute Pfade statt relativer. -->
+    <link rel="stylesheet" href="/nostream_new_n_design.css">
+    <script src="/nostream_new_n_design.js"></script>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="logo">nostream dev<span>.</span></div>
+        <nav>
+            <a href="/index.html">Home</a>
+            <a href="/dot-hub.html">Dot Hub</a>
+            <a href="/nclock.html">NClock</a>
+            <a href="/blog.html">Blog</a>
+            <a href="/developers.html">Devs</a>
+        </nav>
+    </header>
+
+    <main>
+        <section style="border-top: none; padding-top: 2rem; text-align: center;">
+            <p style="font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-color); margin-bottom: 1rem;">
+                Error 404
+            </p>
+            <h1 style="font-size: clamp(2.5rem, 12vw, 5rem);">Nothing here<span class="nnd-dot">.</span></h1>
+            <p style="max-width: 42ch; margin: 0 auto 2rem auto; color: var(--text-muted);">
+                This page moved, or it never existed. Both happen.
+            </p>
+            <a href="/index.html" class="btn" style="padding: 0.85rem 1.6rem; font-size: 0.85rem;">Back to start</a>
+        </section>
+    </main>
+
+    <div class="footer-copyright">
+        <p>© 2026 Paul Gesekus.</p>
+        <a href="/privacy_policy.html" class="accent" style="margin: 20px;">Privacy Policy</a>
+        <a href="/impressum.html" class="accent" style="margin: 20px;">Imprint</a>
+    </div>
+</div>
+</body>
+</html>

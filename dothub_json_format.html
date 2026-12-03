@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dot Hub JSON Format | Developer Reference</title>
+    <meta name="description" content="Developer reference for the Dot Hub animation file format: how to read and write Glyph Matrix designs, the frames and p array, the meta, dotHubMeta and tools blocks, and every difference from the Glyph Museum format.">
+    <meta name="keywords" content="Dot Hub JSON format, Glyph Matrix file format, Glyph Museum format, Nothing Phone 3, Glyph animation format, dotHubMeta, developer reference">
+    <meta name="author" content="Paul Gesekus">
+    <link rel="canonical" href="https://nostream.tech/dothub_json_format.html">
+    <meta property="og:title" content="Dot Hub JSON Format | Developer Reference">
+    <meta property="og:description" content="How to read and write Dot Hub animation files in your own app, and where they differ from the Glyph Museum format they are built on.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://nostream.tech/dothub_json_format.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f1116" media="(prefers-color-scheme: dark)">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Dot Hub JSON Format",
+        "description": "Developer reference for the Dot Hub animation file format for the Nothing Glyph Matrix, including the frames array, LED brightness encoding, the meta, dotHubMeta and tools metadata blocks, and the differences from the Glyph Museum format.",
+        "url": "https://nostream.tech/dothub_json_format.html",
+        "inLanguage": "en",
+        "proficiencyLevel": "Expert",
+        "author": {
+            "@type": "Person",
+            "name": "Paul Gesekus"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "nostream dev"
+        },
+        "about": {
+            "@type": "SoftwareApplication",
+            "name": "Dot Hub",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Android"
+        }
+    }
+    </script>
+
+    <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<header class="doc-topbar">
+    <div class="doc-topbar-inner">
+        <a class="doc-brand" href="developers.html">nostream dev <span>Developers</span></a>
+        <nav class="doc-topnav">
+            <a href="developers.html">Overview</a>
+            <a href="dothub_json_format.html" aria-current="page">Dot Hub JSON</a>
+            <a href="https://glyphmuseum.com/developers" rel="noopener external">Glyph Museum ↗</a>
+            <a href="index.html">Main site</a>
+        </nav>
+    </div>
+</header>
+
+<div class="doc-shell">
+
+    <aside class="doc-side">
+        <h2>Contents</h2>
+        <ol id="doc-toc">
+            <li><a href="#summary"><span class="num">—</span>Summary</a></li>
+            <li><a href="#object-model"><span class="num">1</span>Object model</a></li>
+            <li><a href="#fields"><span class="num">2</span>Field reference</a></li>
+            <li><a href="#p-array"><span class="num">3</span>The p array</a></li>
+            <li><a href="#implement"><span class="num">4</span>What to implement</a></li>
+            <li><a href="#tools"><span class="num">5</span>The tools chain</a></li>
+            <li><a href="#reading"><span class="num">6</span>Reading a file</a></li>
+            <li><a href="#writing"><span class="num">7</span>Writing a file</a></li>
+            <li><a href="#differences"><span class="num">8</span>Differences</a></li>
+        </ol>
+
+        <h2>Related</h2>
+        <ul>
+            <li><a href="https://glyphmuseum.com/developers" rel="noopener external">Glyph Museum developers ↗</a></li>
+            <li><a href="dothub_faq.html">Dot Hub FAQ</a></li>
+            <li><a href="mailto:contact@nostream.de">Contact</a></li>
+        </ul>
+    </aside>
+
+    <main class="doc-main">
+        <span class="doc-eyebrow">Developer reference</span>
+        <h1>Dot Hub JSON format</h1>
+        <p class="doc-lead">How to read and write Dot Hub animation files in your own app, and where they differ from the <a href="https://glyphmuseum.com/developers" rel="noopener external">Glyph Museum format</a> they are built on. Every field is specified in full below.</p>
+
+        <dl class="doc-facts">
+            <div>
+                <dt>Base format</dt>
+                <dd>Glyph Museum v1 / v4</dd>
+            </div>
+            <div>
+                <dt>dotHubMeta</dt>
+                <dd>1.1</dd>
+            </div>
+            <div>
+                <dt>Encoding</dt>
+                <dd>UTF-8 JSON</dd>
+            </div>
+        </dl>
+
+        <section class="doc-section" id="summary">
+            <h2>Summary</h2>
+            <p>A Dot Hub file is a Glyph Museum file with two extra root blocks. Anything that reads one reads the other. If you implement nothing else, implement these five things:</p>
+            <ol>
+                <li><strong>Frames are the only required part.</strong> <code>frames[].p</code> holds LED brightness 0–255 in reading order; array length alone tells you the resolution.</li>
+                <li><strong>Never fail an import over metadata.</strong> Parse frames first, metadata second. A broken block is an absent block.</li>
+                <li><strong>Carry blocks you do not own through untouched.</strong> <code>meta</code> belongs to Glyph Museum and <code>dotHubMeta</code> to Dot Hub. Read them, write them back, never author them.</li>
+                <li><strong><code>tools</code> is the block that is yours.</strong> Append one entry for your own app; that is where you record what you did.</li>
+                <li><strong>A stamp is not a credit.</strong> Only claim a user name on work your app actually created or edited.</li>
+            </ol>
+
+            <div class="note accent">
+                <h3>Why support this format</h3>
+                <p>Dot Hub is the most downloaded Glyph app, so its file format is the one designs already travel in. Supporting it is worth your while twice over:</p>
+                <ul>
+                    <li><strong>Your work stays attributed to you.</strong> The <code>tools</code> chain travels with every file. Your app's name and your users' handles stay on a design wherever it ends up, which is how your tool gets discovered by the people who see the result.</li>
+                    <li><strong>Dot Hub users can actually use your app.</strong> A shared format means import and export just work — no converter, no re-drawing, no metadata lost on the way in or out.</li>
+                </ul>
+                <p style="font-size: 0.8125rem; color: var(--doc-faint);">Most downloaded based on AppBrain data for the search term “Glyph”, excluding pre-installed apps.</p>
+            </div>
+        </section>
+
+        <section class="doc-section" id="object-model">
+            <span class="doc-eyebrow">Chapter 1</span>
+            <h2>Object model</h2>
+            <p>One JSON object at the root. Five possible keys, of which one is required.</p>
+
+            <h3>Structure at a glance</h3>
+<pre><code>{
+  <span class="k">"v"</span>:          number             <span class="c">// target matrix</span>
+  <span class="k">"frames"</span>:     [ { "p", "d" } ]   <span class="c">// required, ordered</span>
+  <span class="k">"meta"</span>:       { … }              <span class="c">// Glyph Museum's — carry it</span>
+  <span class="k">"dotHubMeta"</span>: { … }              <span class="c">// Dot Hub's — carry it</span>
+  <span class="k">"tools"</span>:      [ { … } ]          <span class="c">// yours — append yourself</span>
+}</code></pre>
+
+            <h3>A complete file, all blocks present</h3>
+<pre><code>{
+  "v": 4,
+  "meta": { "author": "pauwma", "postId": 123 },
+  "dotHubMeta": { "version": "1.1", "user": "paulg", "edited": true },
+  "tools": [
+    { "id": "app.glyphmuseum.com", "name": "Glyph Museum", "user": "pauwma", "created": true },
+    { "id": "com.gesekus.dothub",  "name": "Dot Hub",      "user": "paulg",  "edited": true }
+  ],
+  "frames": [
+    { "d": 100, "p": [0, 0, 80, 120, 255, <span class="c">…137 or 489 values</span>] }
+  ]
+}</code></pre>
+        </section>
+
+        <section class="doc-section" id="fields">
+            <span class="doc-eyebrow">Chapter 2</span>
+            <h2>Field reference</h2>
+            <p>Every element of the format. The <em>your app</em> column is the short answer to what to do with each block when you save a file.</p>
+
+            <h3>Root object</h3>
+            <div class="doc-table">
+                <table>
+                    <thead>
+                    <tr><th>Key</th><th>Type</th><th>Requirement</th><th>Your app</th><th>Notes</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><code>v</code></td><td>number</td>
+                        <td><span class="pill">optional</span></td><td>write</td>
+                        <td>1 = 25×25, 4 = 13×13. Write it correctly; Dot Hub does not read it.</td>
+                    </tr>
+                    <tr>
+                        <td><code>frames</code></td><td>array</td>
+                        <td><span class="pill required">required</span></td><td>write</td>
+                        <td>Ordered, non-empty. One frame is a static design, more is an animation.</td>
+                    </tr>
+                    <tr>
+                        <td><code>meta</code></td><td>object</td>
+                        <td><span class="pill">optional</span></td><td>carry</td>
+                        <td>Glyph Museum attribution. Absent on files never published there.</td>
+                    </tr>
+                    <tr>
+                        <td><code>dotHubMeta</code></td><td>object</td>
+                        <td><span class="pill">optional</span></td><td>carry</td>
+                        <td>Dot Hub's own stamp. Only Dot Hub writes it.</td>
+                    </tr>
+                    <tr>
+                        <td><code>tools</code></td><td>array</td>
+                        <td><span class="pill">optional</span></td><td>append</td>
+                        <td>Chain of applications, oldest first. Omit the key entirely when empty.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>frames[ ]</h3>
+            <div class="doc-table">
+                <table>
+                    <thead>
+                    <tr><th>Key</th><th>Type</th><th>Requirement</th><th>Default</th><th>Notes</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><code>p</code></td><td>number[]</td>
+                        <td><span class="pill required">required</span></td><td>—</td>
+                        <td>Brightness per LED, 0–255, reading order. See chapter 3.</td>
+                    </tr>
+                    <tr>
+                        <td><code>d</code></td><td>number</td>
+                        <td><span class="pill">optional</span></td><td>100</td>
+                        <td>Frame duration in milliseconds. Only meaningful in animations.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>meta { }</h3>
+            <p>Defined and written by Glyph Museum. Read these fields to display credit; never author the block yourself.</p>
+            <div class="doc-table">
+                <table>
+                    <thead>
+                    <tr><th>Key</th><th>Type</th><th>Requirement</th><th>Notes</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><code>author</code></td><td>string</td><td><span class="pill">optional</span></td>
+                        <td>Creator's handle, without the @. May be absent when unresolvable.</td>
+                    </tr>
+                    <tr>
+                        <td><code>postId</code></td><td>number</td><td><span class="pill">optional</span></td>
+                        <td>The stable pointer; prefer it over <code>url</code>. Must be a JSON number greater than 0 — <code>"123"</code> as a string is dropped, not coerced.</td>
+                    </tr>
+                    <tr>
+                        <td><code>url</code></td><td>string</td><td><span class="pill">optional</span></td>
+                        <td>Canonical post page. Only <code>http</code> and <code>https</code> are ever opened.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>dotHubMeta { }</h3>
+            <p>Written only by Dot Hub. Read it to know a file passed through Dot Hub and who worked on it there; carry it through unchanged when you re-save. Record your own involvement in <code>tools</code> instead.</p>
+            <div class="doc-table">
+                <table>
+                    <thead>
+                    <tr><th>Key</th><th>Type</th><th>Requirement</th><th>Notes</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><code>version</code></td><td>string</td><td><span class="pill">optional</span></td>
+                        <td>Version of this block, currently <code>"1.1"</code>. Not the same thing as <code>v</code>. Dot Hub writes it on every save.</td>
+                    </tr>
+                    <tr>
+                        <td><code>user</code></td><td>string</td><td><span class="pill">optional</span></td>
+                        <td>A handle the user typed in Dot Hub. Never an account, never an email. Present only alongside <code>edited</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>edited</code></td><td>boolean</td><td><span class="pill">optional</span></td>
+                        <td><code>true</code> when the frames were created or modified inside Dot Hub.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>tools[ ] { }</h3>
+            <p>The block your app writes into. One entry per application, oldest first.</p>
+            <div class="doc-table">
+                <table>
+                    <thead>
+                    <tr><th>Key</th><th>Type</th><th>Requirement</th><th>Notes</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><code>id</code></td><td>string</td><td><span class="pill required">required</span></td>
+                        <td>Your package name, or the host of your website. An entry without it is dropped.</td>
+                    </tr>
+                    <tr>
+                        <td><code>name</code></td><td>string</td><td><span class="pill">optional</span></td>
+                        <td>Human-readable application name, for display.</td>
+                    </tr>
+                    <tr>
+                        <td><code>user</code></td><td>string</td><td><span class="pill">optional</span></td>
+                        <td>The user's handle in your app. Write only alongside <code>created</code> or <code>edited</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>created</code></td><td>boolean</td><td><span class="pill">optional</span></td>
+                        <td><code>true</code> when the frames came into existence in your app.</td>
+                    </tr>
+                    <tr>
+                        <td><code>edited</code></td><td>boolean</td><td><span class="pill">optional</span></td>
+                        <td><code>true</code> when you modified existing frames. Neither flag = passed through.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Limits</h3>
+            <div class="doc-table">
+                <table>
+                    <thead>
+                    <tr><th>Limit</th><th>Value</th><th>On breach</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>Frames per file</td><td>240</td><td>Rejected, <code>too_many_frames</code></td></tr>
+                    <tr><td>Import file size</td><td>4 MiB</td><td>Rejected before parsing</td></tr>
+                    <tr><td>Entries in <code>tools</code></td><td>16</td><td>Trimmed from the middle, never rejected</td></tr>
+                    <tr><td>Distinct resolutions per file</td><td>1</td><td>Rejected, <code>mixed_sizes</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="doc-section" id="p-array">
+            <span class="doc-eyebrow">Chapter 3</span>
+            <h2>The p array</h2>
+            <p>The Glyph Matrix is a circle cut out of a square grid, so <code>p</code> holds only the LEDs that physically exist. Each row is centred inside the grid. Index 0 is the start of the top row; values continue left to right, then down.</p>
+
+            <div class="grid-figure">
+                <svg class="led-grid" viewBox="0 0 234 234" role="img" aria-label="A 13 by 13 grid with the 137 physical LEDs of the Glyph Matrix drawn as a filled circle and the 32 grid positions that do not exist shown as small faint dots.">
+                    <g id="led-dots"></g>
+                </svg>
+                <dl class="grid-legend">
+                    <dt>137</dt>
+                    <dd>values — real LEDs only</dd>
+                    <dt>0</dt>
+                    <dd>wasted positions</dd>
+                </dl>
+            </div>
+
+            <h3>The form to write</h3>
+            <p>13×13 rows, top to bottom: <code>[5, 9, 11, 11, 13, 13, 13, 13, 13, 11, 11, 9, 5]</code>. 25×25: <code>[7, 11, 15, 17, 19, 21, 21, 23, 23, 25, 25, 25, 25, 25, 25, 25, 23, 23, 21, 21, 19, 17, 15, 11, 7]</code>.</p>
+
+            <div class="doc-table">
+                <table>
+                    <thead>
+                    <tr><th>Length</th><th>Grid</th><th>Form</th><th>Device</th><th>Accepted by</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>137</td><td>13 × 13</td><td>compact</td><td>Phone (4a) Pro</td><td>both</td></tr>
+                    <tr><td>489</td><td>25 × 25</td><td>compact</td><td>Phone (3)</td><td>both</td></tr>
+                    <tr><td>169</td><td>13 × 13</td><td>full square</td><td>Phone (4a) Pro</td><td>Dot Hub only</td></tr>
+                    <tr><td>625</td><td>25 × 25</td><td>full square</td><td>Phone (3)</td><td>Dot Hub only</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Walking a flat p array back onto the grid</h3>
+<pre><code>let i = 0;
+for (let row = 0; row &lt; gridSize; row++) {
+  const leds = rowPattern[row];
+  const colStart = (gridSize - leds) / 2;   <span class="c">// rows are centred</span>
+  for (let col = 0; col &lt; leds; col++) {
+    draw(colStart + col, row, p[i++]);
+  }
+}</code></pre>
+
+            <h3>Writing p</h3>
+            <p>Always write the compact form. Dot Hub accepts the full square grid on read as a convenience, but a Glyph Museum reader does not — 169 or 625 values will not open there.</p>
+        </section>
+
+        <section class="doc-section" id="implement">
+            <span class="doc-eyebrow">Chapter 4</span>
+            <h2>What your app needs to implement</h2>
+            <p>Work down these until one stops describing your app. Each level assumes the ones above it.</p>
+
+            <div class="level">
+                <h3>Do you open files a user exported themselves?</h3>
+                <span class="level-tag">Baseline · everyone</span>
+                <p>This is the whole requirement for reading. Parse <code>frames</code>, take <code>p</code> and <code>d</code> from each, infer the resolution from <code>p.length</code>, and render. Nothing else is needed and no permission is involved.</p>
+                <h4>Add this</h4>
+                <ul>
+                    <li>The defensive-reading rules in <a href="#reading">chapter 6</a>, so a bad metadata block never blocks a good file.</li>
+                    <li>The four accepted <code>p</code> lengths from <a href="#p-array">chapter 3</a>.</li>
+                </ul>
+            </div>
+
+            <div class="level">
+                <h3>Do you show designs to anyone but their author?</h3>
+                <span class="level-tag">Display · any shared or browsable view</span>
+                <p>Then you need to say where a design came from. Read <code>meta.author</code> for the original creator, and <code>tools</code> for the apps involved. Show the credit wherever the design appears.</p>
+                <h4>Add this</h4>
+                <ul>
+                    <li>A credit line from <code>meta.author</code>, falling back to the newest <code>tools</code> entry that has a <code>user</code>.</li>
+                    <li>Link back to the post when <code>meta.postId</code> is present.</li>
+                    <li>Show nothing rather than guessing when neither is available.</li>
+                </ul>
+            </div>
+
+            <div class="level">
+                <h3>Do you support Glyph Museum designs?</h3>
+                <span class="level-tag">Glyph Museum · designs published by the community</span>
+                <p>Letting people bring in designs published by the community — as opposed to files they exported themselves — puts you under Glyph Museum's conditions, written into their Terms of Service §5.4 and summarised on their <a href="https://glyphmuseum.com/developers" rel="noopener external">developer page</a>:</p>
+                <ul>
+                    <li><strong>Credit the author.</strong> Show the handle wherever the design appears and link back to its post. The <code>meta</code> block hands you both.</li>
+                    <li><strong>Keep community designs free.</strong> No paywall on other people's work. Charging for your own tools and features is entirely your call.</li>
+                    <li><strong>No bulk collection.</strong> No scraping, mirroring or bundling the catalog. One design at a time, because a user asked for it. Removed posts must stay gone.</li>
+                    <li><strong>Publishing stays with them.</strong> There is no third-party publish path. Users can always export a file and bring it over themselves.</li>
+                </ul>
+                <h4>Add this to every file you write</h4>
+<pre><code><span class="c">// Read it, keep the original object, write it straight back.</span>
+<span class="c">// Including keys you do not recognise. Never build one yourself.</span>
+"meta": { "author": "pauwma", "postId": 123, "url": "…", <span class="c">…unknown keys…</span> }</code></pre>
+                <p>If <code>url</code> and <code>postId</code> disagree, trust <code>postId</code>. Once a file leaves Glyph Museum's own apps this block is the only thing holding credit to the work, and dropping it on a re-save is the one thing their format asks you not to do.</p>
+            </div>
+
+            <div class="level">
+                <h3>Do you save, edit or export files?</h3>
+                <span class="level-tag">Writing · the point at which you join the chain</span>
+                <p>Then add yourself to <code>tools</code>. This is the block that exists for you: it is how a design records which apps shaped it, and it is the only place you should describe your own involvement.</p>
+                <h4>Add this</h4>
+<pre><code>"tools": [
+  <span class="c">// …every entry that was already there, unknown keys intact…</span>
+  {
+    "id":      "com.yourcompany.yourapp",   <span class="c">// package name, or your site's host</span>
+    "name":    "Your App",
+    "user":    "their handle",              <span class="c">// only with created or edited</span>
+    "created": true                         <span class="c">// or "edited": true, or neither</span>
+  }
+]</code></pre>
+                <ul>
+                    <li>Carry <code>meta</code> and <code>dotHubMeta</code> through unchanged. Neither is yours to write, and <code>dotHubMeta.edited</code> would claim Dot Hub made your edit.</li>
+                    <li>Set <code>created</code> when the frames originated in your app, <code>edited</code> when you changed existing ones, neither when you only re-saved.</li>
+                    <li>Write <code>user</code> only alongside one of those flags.</li>
+                    <li>Follow the merge rule in <a href="#tools">chapter 5</a> so repeated saves do not stack up entries.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="doc-section" id="tools">
+            <span class="doc-eyebrow">Chapter 5</span>
+            <h2>The tools chain</h2>
+            <p><code>meta</code> and <code>dotHubMeta</code> answer <em>who made this</em>. <code>tools</code> answers <em>what it was made with</em>, and is explicitly allowed to grow as a design travels between apps.</p>
+
+            <h3>The merge rule</h3>
+            <p>When you write a file, append an entry for yourself. If the newest entry is already your <code>id</code> with a compatible <code>user</code> — equal, or one of the two absent, in which case the absent one is filled in — merge your flags into it instead of appending.</p>
+
+            <div class="doc-table">
+                <table>
+                    <thead>
+                    <tr><th>Sequence</th><th>Resulting chain</th><th>Rationale</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>A, A, A</td><td>1 entry</td><td>Repeated saves in one app are one visit.</td></tr>
+                    <tr><td>A, B, A</td><td>3 entries</td><td>The file genuinely went out and came back.</td></tr>
+                    <tr><td>A(ann), A(—)</td><td>1 entry, still ann</td><td>An anonymous stamp does not fork the chain.</td></tr>
+                    <tr><td>A(ann), A(bo)</td><td>2 entries</td><td>A different person is a different link.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Rules</h3>
+            <ul>
+                <li><strong>Order is oldest first.</strong> Append at the end.</li>
+                <li><strong>Neither flag set means the file only passed through</strong> — opened, re-saved, exported, not changed. Still worth recording.</li>
+                <li><strong>Cap at 16 entries.</strong> Drop from the middle: index 0 is always kept, and so are the newest.</li>
+                <li><strong>Omit the key entirely when the chain is empty.</strong> Never write <code>"tools": []</code>.</li>
+                <li><strong>Preserve unknown keys inside every entry you did not write.</strong> This is where other apps record things, so a re-save must not trim them.</li>
+                <li><strong>Never back-fill.</strong> A file with a <code>meta</code> block but no <code>tools</code> does not get a synthesised Glyph Museum entry, obvious though the origin is. The chain holds only what apps wrote about themselves.</li>
+            </ul>
+        </section>
+
+        <section class="doc-section" id="reading">
+            <span class="doc-eyebrow">Chapter 6</span>
+            <h2>Reading a file</h2>
+            <p>Metadata must never get between a user and their file. These are the rules Dot Hub's own importer follows, taken from Glyph Museum's guidance.</p>
+
+            <ol>
+                <li><strong>Parse frames first, metadata second.</strong> A broken metadata block can then never turn a good file into an error.</li>
+                <li>Treat a block that is missing, malformed, or the wrong shape as absent.</li>
+                <li>Validate field by field. Drop what does not fit, keep what does.</li>
+                <li>Validate <code>tools</code> entry by entry. One bad entry is skipped; the rest of the chain survives.</li>
+                <li>Treat an empty or whitespace-only string as absent.</li>
+                <li>Ignore keys you do not recognise — and preserve them when writing.</li>
+                <li>Infer resolution from <code>p.length</code>, not from <code>v</code>.</li>
+            </ol>
+
+            <h3>Rejection reasons</h3>
+            <div class="doc-table">
+                <table>
+                    <thead>
+                    <tr><th>Code</th><th>Cause</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td><code>empty</code></td><td>Input was null or blank.</td></tr>
+                    <tr><td><code>no_frames</code></td><td><code>frames</code> missing, unparseable, not an array, or empty.</td></tr>
+                    <tr><td><code>bad_frame</code></td><td>An element is not an object, or has no <code>p</code> array.</td></tr>
+                    <tr><td><code>bad_size</code></td><td><code>p</code> length is not 137, 489, 169 or 625.</td></tr>
+                    <tr><td><code>mixed_sizes</code></td><td>Frames in one file resolve to different matrices.</td></tr>
+                    <tr><td><code>too_many_frames</code></td><td>More than 240 frames.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="principle">
+                <p><strong>Less information beats wrong information.</strong> A design with no author shown is fine; a design credited to the wrong person is not.</p>
+            </div>
+        </section>
+
+        <section class="doc-section" id="writing">
+            <span class="doc-eyebrow">Chapter 7</span>
+            <h2>Writing a file</h2>
+            <p>A checklist for anything that produces one of these files.</p>
+
+            <ol>
+                <li>Write <code>v</code> from the matrix size — 25 → 1, 13 → 4 — even though Dot Hub ignores it. Other readers use it.</li>
+                <li>Write <code>p</code> in the compact form, values clamped to 0–255.</li>
+                <li>Write <code>d</code> per frame, or omit it to accept the 100 ms default.</li>
+                <li>Copy <code>meta</code> and <code>dotHubMeta</code> through byte for byte, including keys you do not recognise. Do not create either.</li>
+                <li>Append your own <code>tools</code> entry per <a href="#tools">chapter 5</a>, carrying every existing entry through with its unknown keys intact.</li>
+                <li>Only write a <code>user</code> where your app genuinely created or edited the frames.</li>
+                <li>Omit optional keys rather than writing <code>null</code> or <code>""</code>.</li>
+            </ol>
+
+            <h3>Brightness scale</h3>
+            <p>On disk brightness is always 0–255. Dot Hub scales to 0–4095 in memory by 16.0588; that factor is an implementation detail and never appears in a file.</p>
+        </section>
+
+        <section class="doc-section" id="differences">
+            <span class="doc-eyebrow">Chapter 8</span>
+            <h2>Differences from Glyph Museum</h2>
+            <p>Everything that is not identical between the two formats, in one table. The base format is documented at <a href="https://glyphmuseum.com/developers" rel="noopener external">glyphmuseum.com/developers</a>.</p>
+
+            <div class="doc-table">
+                <table>
+                    <thead>
+                    <tr><th>Element</th><th>Glyph Museum</th><th>Dot Hub</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><code>v</code>, <code>frames</code>, <code>p</code>, <code>d</code></td>
+                        <td>Defines them</td>
+                        <td>Identical — except <code>v</code> is written but never read</td>
+                    </tr>
+                    <tr>
+                        <td><code>p</code> length</td>
+                        <td>489 or 137 only</td>
+                        <td>Also accepts 625 / 169; always writes compact</td>
+                    </tr>
+                    <tr>
+                        <td><code>meta</code></td>
+                        <td>Owns and writes it</td>
+                        <td>Reads and re-emits verbatim; never creates it</td>
+                    </tr>
+                    <tr>
+                        <td><code>dotHubMeta</code></td>
+                        <td>Unknown key, ignored</td>
+                        <td>Owns it; written on every save</td>
+                    </tr>
+                    <tr>
+                        <td><code>tools</code></td>
+                        <td>Unknown key, ignored</td>
+                        <td>Defines the rules; any app may append</td>
+                    </tr>
+                    <tr>
+                        <td>Unknown keys</td>
+                        <td>Ignore on read, keep on write</td>
+                        <td>Kept in <code>meta</code> and <code>tools[]</code>; rebuilt in <code>dotHubMeta</code></td>
+                    </tr>
+                    <tr>
+                        <td>Publishing</td>
+                        <td>Official apps only</td>
+                        <td>Does not publish or fetch</td>
+                    </tr>
+                    <tr>
+                        <td>Document scope</td>
+                        <td>Specification and licence</td>
+                        <td>Specification only</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Forward compatibility</h3>
+            <p>Both formats grow by adding keys, never by removing or repurposing them. Ignore what you do not recognise instead of rejecting the file, never assume a metadata block is there, and carry through whatever you were handed. New keys in <code>dotHubMeta</code> raise its <code>version</code>; a new resolution arrives as a new <code>v</code> with its own row pattern.</p>
+
+            <div class="note">
+                <p>Questions about the format, or shipped something that reads it? Write to <a href="mailto:contact@nostream.de">contact@nostream.de</a> — it goes straight to the developer.</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<footer class="doc-footer">
+    <div class="doc-footer-inner">
+        <p>© 2026 Paul Gesekus · nostream dev</p>
+        <a href="developers.html">Developers</a>
+        <a href="https://glyphmuseum.com/developers" rel="noopener external">Glyph Museum</a>
+        <a href="privacy_policy.html">Privacy Policy</a>
+        <a href="impressum.html">Imprint</a>
+    </div>
+</footer>
+
+<script>
+    /* 13×13-Raster zeichnen — echte LEDs gefüllt, Leerstellen klein. */
+    (function () {
+        const pattern = [5, 9, 11, 11, 13, 13, 13, 13, 13, 11, 11, 9, 5];
+        const host = document.getElementById('led-dots');
+        if (!host) return;
+
+        const grid = pattern.length, cell = 18;
+        let markup = '';
+        for (let row = 0; row < grid; row++) {
+            const leds = pattern[row];
+            const colStart = (grid - leds) / 2;
+            for (let col = 0; col < grid; col++) {
+                const on = col >= colStart && col < colStart + leds;
+                markup += '<circle cx="' + (col * cell + cell / 2) + '" cy="' + (row * cell + cell / 2) +
+                    '" r="' + (on ? 5 : 2) + '" class="' + (on ? 'on' : 'off') + '"/>';
+            }
+        }
+        host.innerHTML = markup;
+    })();
+
+    /* Ankerlinks an den Überschriften. */
+    (function () {
+        const heads = document.querySelectorAll('.doc-section[id] > h2, .doc-main h3[id]');
+        Array.prototype.forEach.call(heads, function (h) {
+            const id = h.id || (h.parentNode && h.parentNode.id);
+            if (!id) return;
+            const a = document.createElement('a');
+            a.className = 'doc-anchor';
+            a.href = '#' + id;
+            a.setAttribute('aria-label', 'Link to this section');
+            a.textContent = '#';
+            h.appendChild(a);
+        });
+    })();
+
+    /* Aktives Kapitel in der Seitenleiste markieren. */
+    (function () {
+        const links = document.querySelectorAll('#doc-toc a');
+        if (!links.length || !('IntersectionObserver' in window)) return;
+
+        const ids = [];
+        Array.prototype.forEach.call(links, function (a) {
+            ids.push(a.getAttribute('href').slice(1));
+        });
+
+        const visible = {};
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                visible[e.target.id] = e.isIntersecting;
+            });
+            let current = null;
+            ids.forEach(function (id) {
+                if (visible[id] && !current) current = id;
+            });
+            Array.prototype.forEach.call(links, function (a) {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+            });
+        }, { rootMargin: '-72px 0px -70% 0px' });
+
+        ids.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) observer.observe(el);
+        });
+    })();
+</script>
+</body>
+</html>
