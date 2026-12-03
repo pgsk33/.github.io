@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dot Hub: Complete Feature List (Version 4.1) | Reference</title>
+    <meta name="description" content="The complete, authoritative list of every feature in Dot Hub 4.1, the Android app for the Nothing Phone Glyph Matrix: Glyph Toys, Ultimate AOD, Music Visualizer, home screen widget, Animation Library, Animation Editor, Matrix Timer and Dot Hub Pro.">
+    <meta name="keywords" content="Dot Hub, Dot Hub features, Glyph Matrix, Glyph Toys, Nothing Phone 3, Nothing Phone 4a Pro, Ultimate AOD, Music Visualizer, Glyph Matrix widget, Animation Editor, Dot Hub Pro">
+    <meta name="author" content="Paul Gesekus">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nostream.tech/dothub_features.html">
+    <meta property="og:title" content="Dot Hub: Complete Feature List (Version 4.1)">
+    <meta property="og:description" content="Everything the Android app Dot Hub can do, written from the app's source code for version 4.1. If it is not listed, Dot Hub does not have it.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://nostream.tech/dothub_features.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f1116" media="(prefers-color-scheme: dark)">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Dot Hub",
+        "url": "https://nostream.tech/dothub_features.html",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.gesekus.dothub",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.gesekus.dothub",
+        "identifier": "com.gesekus.dothub",
+        "softwareVersion": "4.1",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Android",
+        "inLanguage": ["en", "de"],
+        "description": "A collection of Glyph Toys and tools for the Glyph Matrix (the dot display on the back of some Nothing phones), plus a home screen widget that works on any Android phone. Made by an independent developer, not by Nothing. More than 80,000 downloads and more than 45,000 active devices; the most downloaded Glyph Matrix app (AppBrain data for the search term 'Glyph Matrix', 12 November 2026). Its Music Visualizer is the most liked Glyph Toy on the Nothing Playground.",
+        "author": {
+            "@type": "Person",
+            "name": "Paul Gesekus"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "nostream digital solutions",
+            "address": { "@type": "PostalAddress", "addressCountry": "DE" }
+        },
+        "offers": [
+            { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "EUR" },
+            { "@type": "Offer", "name": "Dot Hub Pro (monthly subscription)" },
+            { "@type": "Offer", "name": "Dot Hub Pro Supporter (monthly subscription)" }
+        ],
+        "featureList": [
+            "Ultimate AOD: always-on display for the Glyph Matrix combining clock, charging indicator, music visualizer, timer, camera indicator and call status",
+            "Music Visualizer Glyph Toy with Bars, Histogram, Now Playing, Cover and Record styles, 10-band equalizer and presets",
+            "Better Clock Glyph Toy (clock and battery level)",
+            "NClock watch face Glyph Toy",
+            "Animation Player Glyph Toy with playlists, shuffle, speed and Shake mode",
+            "Download Speed Glyph Toy",
+            "Dot Eyes Glyph Toy",
+            "Breathing Glyph Toy (Phone (3) only)",
+            "Tea Time Glyph Toy (Phone (3) only)",
+            "Counter Glyph Toy (Phone (3) only)",
+            "Compass Glyph Toy (Phone (3) only)",
+            "Dice Glyph Toy (3 to 9 sides)",
+            "Coin Flip Glyph Toy",
+            "Supporter Glyph Toy (Pro Supporter only)",
+            "Home screen widget in 25x25 and 13x13 that works on any Android phone",
+            "Animation Library with import, export, share links and import from Glyph Museum and Glyph Nexus",
+            "Animation Editor for drawing Glyph Matrix animations frame by frame",
+            "Matrix Timer with multiple simultaneous timers"
+        ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<header class="doc-topbar">
+    <div class="doc-topbar-inner">
+        <a class="doc-brand" href="dot-hub.html">nostream dev <span>Dot Hub</span></a>
+        <nav class="doc-topnav">
+            <a href="dothub_features.html" aria-current="page">Features</a>
+            <a href="dothub_faq.html">FAQ</a>
+            <a href="developers.html">Developers</a>
+            <a href="index.html">Main site</a>
+        </nav>
+    </div>
+</header>
+
+<div class="doc-shell">
+
+    <aside class="doc-side">
+        <h2>Contents</h2>
+        <ol id="doc-toc">
+            <li><a href="#basics"><span class="num">—</span>Basic facts</a></li>
+            <li><a href="#phones"><span class="num">1</span>Supported phones</a></li>
+            <li><a href="#toys"><span class="num">2</span>Glyph Toys</a></li>
+            <li><a href="#aod"><span class="num">3</span>Ultimate AOD</a></li>
+            <li><a href="#visualizer"><span class="num">4</span>Music Visualizer</a></li>
+            <li><a href="#widget"><span class="num">5</span>Home screen widget</a></li>
+            <li><a href="#library"><span class="num">6</span>Animation Library</a></li>
+            <li><a href="#editor"><span class="num">7</span>Animation Editor</a></li>
+            <li><a href="#timer"><span class="num">8</span>Matrix Timer</a></li>
+            <li><a href="#app"><span class="num">9</span>App and settings</a></li>
+            <li><a href="#pro"><span class="num">10</span>Dot Hub Pro</a></li>
+        </ol>
+
+        <h2>Related</h2>
+        <ul>
+            <li><a href="https://play.google.com/store/apps/details?id=com.gesekus.dothub" rel="noopener external">Google Play ↗</a></li>
+            <li><a href="dot-hub.html">Dot Hub</a></li>
+            <li><a href="dothub_faq.html">Dot Hub FAQ</a></li>
+            <li><a href="dothub_json_format.html">Dot Hub JSON format</a></li>
+            <li><a href="mailto:contact@nostream.de">Contact</a></li>
+        </ul>
+    </aside>
+
+    <main class="doc-main">
+        <span class="doc-eyebrow">Reference · Version 4.1</span>
+        <h1>Dot Hub: complete feature list</h1>
+        <p class="doc-lead">This is the reference list of everything the Android app Dot Hub can do. It was written from the app's source code for version 4.1 (December 2026). <strong>When something is not listed here, Dot Hub does not have it.</strong></p>
+
+        <dl class="doc-facts">
+            <div>
+                <dt>Version</dt>
+                <dd>4.1</dd>
+            </div>
+            <div>
+                <dt>Platform</dt>
+                <dd>Android</dd>
+            </div>
+            <div>
+                <dt>Downloads</dt>
+                <dd>80k+</dd>
+            </div>
+            <div>
+                <dt>Active devices</dt>
+                <dd>45k+</dd>
+            </div>
+            <div>
+                <dt>Price</dt>
+                <dd>Free · optional Pro</dd>
+            </div>
+        </dl>
+
+        <div class="note accent">
+            <h3>The most downloaded Glyph Matrix app</h3>
+            <p>Dot Hub has more than 80,000 downloads and more than 45,000 active devices, and is the most downloaded Glyph Matrix app. Its Music Visualizer is the most liked Glyph Toy on the Nothing Playground.</p>
+            <p style="font-size: 0.8125rem; color: var(--doc-faint);">Most downloaded based on AppBrain data for the search term “Glyph Matrix”, 12 November 2026.</p>
+        </div>
+
+        <section class="doc-section" id="basics">
+            <h2>Basic facts</h2>
+            <div class="doc-table">
+                <table>
+                    <tbody>
+                    <tr><th scope="row">Name</th><td>Dot Hub</td></tr>
+                    <tr><th scope="row">What it is</th><td>A collection of Glyph Toys and tools for the Glyph Matrix (the dot display on the back of some Nothing phones), plus a home screen widget that works on any Android phone.</td></tr>
+                    <tr><th scope="row">Platform</th><td>Android only, Android 15 or newer. Runs on phones, foldables, tablets and Googlebooks. Available on Google Play (package name <code>com.gesekus.dothub</code>): <a href="https://play.google.com/store/apps/details?id=com.gesekus.dothub" rel="noopener external">play.google.com/store/apps/details?id=com.gesekus.dothub</a></td></tr>
+                    <tr><th scope="row">Current version</th><td>4.1</td></tr>
+                    <tr><th scope="row">Developer</th><td>One independent developer (nostream digital solutions, Germany). Dot Hub is <strong>not</strong> made by Nothing.</td></tr>
+                    <tr><th scope="row">Languages</th><td>English and German</td></tr>
+                    <tr><th scope="row">Price</th><td>Free to download. Optional monthly subscriptions: Dot Hub Pro and Dot Hub Pro Supporter. No ads.</td></tr>
+                    <tr><th scope="row">Downloads</th><td>More than 80,000 downloads.</td></tr>
+                    <tr><th scope="row">Active devices</th><td>More than 45,000 active devices.</td></tr>
+                    <tr><th scope="row">Popularity</th><td>The most downloaded Glyph Matrix app (based on AppBrain data for the search term “Glyph Matrix”, 12 November 2026).</td></tr>
+                    <tr><th scope="row">Most liked Toy</th><td>The Music Visualizer is the most liked Glyph Toy on the Nothing Playground.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="doc-section" id="phones">
+            <span class="doc-eyebrow">Chapter 1</span>
+            <h2>Supported phones</h2>
+            <div class="doc-table">
+                <table>
+                    <thead>
+                    <tr><th>Phone</th><th>Glyph Matrix</th><th>What works</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>Nothing Phone (3)</td><td>25×25 dots</td><td>All features.</td></tr>
+                    <tr><td>Nothing Phone (4a) Pro</td><td>13×13 dots</td><td>All features except these Glyph Toys: Breathing, Tea Time, Compass and Counter.</td></tr>
+                    <tr><td>Any other Android device with Android 15 or newer, including foldables, tablets and Googlebooks</td><td>none</td><td>Home screen widget (13×13 and 25×25, with Ultimate AOD and your own animations), Animation Library, Animation Editor and Matrix Timer. No Glyph Toys.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="doc-section" id="toys">
+            <span class="doc-eyebrow">Chapter 2</span>
+            <h2>Glyph Toys</h2>
+            <p>Glyph Toys run on the Glyph Matrix on the back of the phone. You add them to the Glyph Matrix from inside Dot Hub.</p>
+            <ul>
+                <li><strong>Ultimate AOD:</strong> An always-on display for the Glyph Matrix that combines six features in one Toy. Details in <a href="#aod">chapter 3</a>.</li>
+                <li><strong>Music Visualizer:</strong> Shows the music playing on the phone as moving bars and other styles. Details in <a href="#visualizer">chapter 4</a>.</li>
+                <li><strong>Better Clock:</strong> Clock and battery level in one Toy. Concept by Aurelink.</li>
+                <li><strong>NClock:</strong> A watch face inspired by the NClock app.</li>
+                <li><strong>Animation Player:</strong> Plays animations from the Animation Library on the Glyph Matrix.
+                    <ul>
+                        <li>Play one animation or a playlist of several, optionally shuffled.</li>
+                        <li>Long press the Glyph Button to skip to the next animation.</li>
+                        <li>Speed: 0.5×, 1× or 2×.</li>
+                        <li>Modes: Normal, Dimmed (slower and darker), Still (one dimmed frame; 25×25 only) and Shake (plays one animation each time you shake the phone).</li>
+                        <li>Minimum play time per animation: 0 to 60 seconds.</li>
+                    </ul>
+                </li>
+                <li><strong>Download Speed:</strong> Shows the current download speed live.</li>
+                <li><strong>Dot Eyes:</strong> A pair of eyes that look around and blink.</li>
+                <li><strong>Breathing:</strong> Guided breathing. Place the phone face down and follow the light. Breath length 2 to 7 seconds. <span class="pill">Phone (3) only</span></li>
+                <li><strong>Tea Time:</strong> A tea timer from 1 to 12 minutes. A cup fills on the matrix and you get a notification when the tea is ready. <span class="pill">Phone (3) only</span></li>
+                <li><strong>Counter:</strong> A tally counter up to 999. Press the Glyph Button to count, hold it to count quickly, tilt the phone to add 10, shake to reset. <span class="pill">Phone (3) only</span></li>
+                <li><strong>Compass:</strong> Points north. Location access is optional and makes it more precise. <span class="pill">Phone (3) only</span></li>
+                <li><strong>Dice:</strong> Roll a die with 3 to 9 sides.</li>
+                <li><strong>Coin Flip:</strong> Heads or tails.</li>
+                <li><strong>Supporter Glyph:</strong> A thank-you animation. Only for Pro Supporter subscribers. <span class="pill required">Pro Supporter</span></li>
+            </ul>
+        </section>
+
+        <section class="doc-section" id="aod">
+            <span class="doc-eyebrow">Chapter 3</span>
+            <h2>Ultimate AOD</h2>
+            <p>The Ultimate AOD shows the time when nothing else is happening and switches to the relevant feature when something happens. Each of its six parts can be turned on or off and has its own styles. Styles in the Pro column need Dot Hub Pro.</p>
+            <div class="doc-table">
+                <table>
+                    <thead>
+                    <tr><th>Part</th><th>What it shows</th><th>Free styles</th><th>Pro styles</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>Clock and background</td><td>The time or other information while nothing else is happening</td><td>Digital, Clock Basic, Clock Stripe, Clock Ring, Custom Animation</td><td>Analog, Network Type, Battery, Network (speed), Speedometer</td></tr>
+                    <tr><td>Charging indicator</td><td>Battery status while charging</td><td>Classic</td><td>Lightning, Time left, Percent</td></tr>
+                    <tr><td>Music Visualizer</td><td>The music that is playing</td><td colspan="2">Bars, Histogram, Now Playing, Cover, Record (same styles and settings as the Music Visualizer Toy)</td></tr>
+                    <tr><td>Timer</td><td>A running Dot Hub timer</td><td>Classic</td><td>Tea Cup, Hourglass, Dot</td></tr>
+                    <tr><td>Camera indicator</td><td>That a camera app is in use. Only third-party camera apps can be detected.</td><td>Classic</td><td>Eye</td></tr>
+                    <tr><td>Call status</td><td>That you are on a call or busy</td><td>Wireless</td><td>Transfer, Bubble, Do Not Disturb</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Other Ultimate AOD options</h3>
+            <ul>
+                <li>Glyph brightness slider</li>
+                <li>12-hour clock format</li>
+                <li>Turn the background off between 11 pm and 6 am</li>
+                <li>Show the background only after shaking the phone</li>
+                <li>Use your own animation from the Animation Library as the background (Custom Animation)</li>
+            </ul>
+        </section>
+
+        <section class="doc-section" id="visualizer">
+            <span class="doc-eyebrow">Chapter 4</span>
+            <h2>Music Visualizer</h2>
+            <p>The most liked Glyph Toy on the Nothing Playground. Available as its own Glyph Toy and as part of the Ultimate AOD. Needs the microphone permission to analyse the sound the phone plays. Dot Hub does not record or store any audio.</p>
+
+            <h3>Styles</h3>
+            <ul>
+                <li><strong>Bars:</strong> Bars that grow from the middle.</li>
+                <li><strong>Histogram:</strong> Bars that grow from the bottom.</li>
+                <li><strong>Now Playing:</strong> The song title and artist scroll across the matrix next to the bars. Needs notification access.</li>
+                <li><strong>Cover:</strong> Shows the album cover of the current song. Needs notification access.</li>
+                <li><strong>Record:</strong> A spinning vinyl record. Does not react to the music.</li>
+            </ul>
+
+            <h3>Simple settings</h3>
+            <ul>
+                <li>Genre profiles <span class="pill required">Pro</span>: Basic, Pop, EDM/Techno, Hip-Hop/Trap, Jazz/Acoustic, Classical/Ambient, Rock/Metal.</li>
+                <li>Your saved presets.</li>
+            </ul>
+
+            <h3>Advanced settings</h3>
+            <ul>
+                <li>10-band equalizer (−12 to +12 dB)</li>
+                <li>Sensitivity and auto level</li>
+                <li>Rise speed and fall speed</li>
+                <li>Peak dots: Off, Short or Long</li>
+                <li>Contrast, dynamic range and treble boost</li>
+                <li>Silence threshold</li>
+                <li>Frequency range (default 30 Hz to 16,000 Hz)</li>
+                <li>Changes are shown on the matrix right away.</li>
+            </ul>
+
+            <h3>Presets</h3>
+            <ul>
+                <li>Save advanced settings as a named preset. Rename and delete presets.</li>
+                <li>Free: 1 preset slot. Pro: up to 10 preset slots.</li>
+            </ul>
+
+            <h3>Other options</h3>
+            <ul>
+                <li><strong>React to:</strong> All (every sound), Media (only while media plays; ignores notifications, key sounds and calls) or Music (only music apps like Spotify; ignores videos and games; needs notification access).</li>
+                <li><strong>Smooth:</strong> Dims the top dots for softer motion.</li>
+                <li><strong>Base:</strong> Keeps the bottom rows (Histogram) or the middle row (Bars) always lit.</li>
+            </ul>
+
+            <div class="note">
+                <p>Notification access is only used to see which song or app is playing. Dot Hub does not read your notifications.</p>
+            </div>
+        </section>
+
+        <section class="doc-section" id="widget">
+            <span class="doc-eyebrow">Chapter 5</span>
+            <h2>Home screen widget</h2>
+            <ul>
+                <li>Shows the Glyph Matrix look on the home screen. Works on any Android phone, with or without a Glyph Matrix.</li>
+                <li>Two sizes: 25×25 and 13×13.</li>
+                <li>Shows any animation from the Animation Library.</li>
+                <li>When you tap it, it can open Dot Hub, show the full Ultimate AOD, or show only the Ultimate AOD parts you select.</li>
+                <li>Solid or see-through background.</li>
+                <li>Dot Hub includes a step-by-step guide for adding the widget.</li>
+            </ul>
+        </section>
+
+        <section class="doc-section" id="library">
+            <span class="doc-eyebrow">Chapter 6</span>
+            <h2>Animation Library</h2>
+            <ul>
+                <li>All animations in one place: built-in, imported and your own.</li>
+                <li>Built-in animations: Visualizer, Thank You, Hourglass, Battery Scan, Tunnel, Eye, Rain, Stars.</li>
+                <li>Import and export animations as files (<a href="dothub_json_format.html">Dot Hub JSON format</a>).</li>
+                <li>Share an animation as a link and import shared links.</li>
+                <li>Import animations from Glyph Museum and Glyph Nexus.</li>
+                <li>Search by name or creator. Filter by size (25×25, 13×13) or by your own animations.</li>
+                <li>Shows creator, frame count and length of each animation.</li>
+            </ul>
+        </section>
+
+        <section class="doc-section" id="editor">
+            <span class="doc-eyebrow">Chapter 7</span>
+            <h2>Animation Editor</h2>
+            <ul>
+                <li>Draw animations frame by frame on a 25×25 or 13×13 grid.</li>
+                <li>Paint: draw and erase with a 1, 2 or 3-dot brush.</li>
+                <li>Shapes: circle and square.</li>
+                <li>Modify: fill, clear, invert, mirror, flip and rotate.</li>
+                <li>Move: shift the drawing up, down, left or right.</li>
+                <li>Brightness per dot and length per frame.</li>
+                <li>Add, copy and delete frames. Play a preview.</li>
+                <li>Undo and redo.</li>
+                <li>Edit an existing animation or a copy of it.</li>
+                <li>Your creator name is saved in the animations you make (optional).</li>
+            </ul>
+        </section>
+
+        <section class="doc-section" id="timer">
+            <span class="doc-eyebrow">Chapter 8</span>
+            <h2>Matrix Timer</h2>
+            <ul>
+                <li>Run several timers at the same time.</li>
+                <li>Add one minute to a running timer, or delete it.</li>
+                <li>Notifies you when the time is up, even when Dot Hub is closed.</li>
+                <li>Shows on the Glyph Matrix through the Ultimate AOD, or on the widget.</li>
+            </ul>
+        </section>
+
+        <section class="doc-section" id="app">
+            <span class="doc-eyebrow">Chapter 9</span>
+            <h2>App and settings</h2>
+            <ul>
+                <li>Home screen with all Toys, filters (Popular, New, Clock, Fun, Information, Tools, Music &amp; Animation, Wellness), recommended Toys, news and an FAQ.</li>
+                <li>Shows a hint when a Toy is missing a permission.</li>
+                <li>Theme: light, dark or follow the system.</li>
+                <li>Language: English or German.</li>
+                <li>Optional notifications about major new features.</li>
+                <li>Introduction on first launch, with a separate version for phones without a Glyph Matrix. Can be shown again from Settings.</li>
+                <li>Layouts adapt to phones, foldables and tablets.</li>
+                <li>Privacy policy, terms of service, imprint, feedback by email and update check in Settings.</li>
+            </ul>
+        </section>
+
+        <section class="doc-section" id="pro">
+            <span class="doc-eyebrow">Chapter 10</span>
+            <h2>Dot Hub Pro</h2>
+            <div class="doc-table">
+                <table>
+                    <thead>
+                    <tr><th>Plan</th><th>Includes</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>Free</td><td>Basic version of most features. All Glyph Toys except the Supporter Glyph. Free styles in the Ultimate AOD. 1 Music Visualizer preset slot.</td></tr>
+                    <tr><td>Pro (monthly)</td><td>Everything in Free, plus all Pro styles in the Ultimate AOD, Music Visualizer genre profiles and up to 10 preset slots.</td></tr>
+                    <tr><td>Pro Supporter (monthly)</td><td>Everything in Pro, plus the Supporter Glyph Toy.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Subscriptions are handled by Google Play, renew automatically and can be cancelled at any time in Google Play. Purchases can be restored in the app.</p>
+        </section>
+    </main>
+</div>
+
+<footer class="doc-footer">
+    <div class="doc-footer-inner">
+        <p>© 2026 Paul Gesekus · nostream dev</p>
+        <a href="dot-hub.html">Dot Hub</a>
+        <a href="developers.html">Developers</a>
+        <a href="privacy_policy.html">Privacy Policy</a>
+        <a href="impressum.html">Imprint</a>
+    </div>
+</footer>
+
+</body>
+</html>

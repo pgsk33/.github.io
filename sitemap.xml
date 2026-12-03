@@ -19,13 +19,23 @@
 </url>
 <url>
   <loc>https://nostream.tech/dot-hub.html</loc>
-  <lastmod>2026-04-10T21:24:32+00:00</lastmod>
+  <lastmod>2026-12-03T00:00:00+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
   <loc>https://nostream.tech/nclock.html</loc>
   <lastmod>2026-04-10T21:24:32+00:00</lastmod>
   <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://nostream.tech/nclock_faq.html</loc>
+  <lastmod>2026-08-17T00:00:00+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://nostream.tech/nclock-nothing-os-allow-background-usage.html</loc>
+  <lastmod>2026-08-17T00:00:00+00:00</lastmod>
+  <priority>0.64</priority>
 </url>
 <url>
   <loc>https://nostream.tech/blog.html</loc>
@@ -54,23 +64,53 @@
 </url>
 <url>
   <loc>https://nostream.tech/d/</loc>
-  <lastmod>2026-08-03T00:00:00+00:00</lastmod>
+  <lastmod>2026-12-03T00:00:00+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
+  <loc>https://nostream.tech/dothub_features.html</loc>
+  <lastmod>2026-12-03T00:00:00+00:00</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
   <loc>https://nostream.tech/dothub_faq.html</loc>
-  <lastmod>2026-04-10T21:24:32+00:00</lastmod>
+  <lastmod>2026-12-03T00:00:00+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
   <loc>https://nostream.tech/developers.html</loc>
-  <lastmod>2026-08-17T00:00:00+00:00</lastmod>
+  <lastmod>2026-12-03T00:00:00+00:00</lastmod>
   <priority>0.70</priority>
 </url>
 <url>
   <loc>https://nostream.tech/dothub_json_format.html</loc>
-  <lastmod>2026-08-17T00:00:00+00:00</lastmod>
+  <lastmod>2026-12-03T00:00:00+00:00</lastmod>
   <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://nostream.tech/news/news1.html</loc>
+  <lastmod>2026-11-01T00:00:00+00:00</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://nostream.tech/news/news2.html</loc>
+  <lastmod>2026-08-18T00:00:00+00:00</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://nostream.tech/news/news3.html</loc>
+  <lastmod>2026-08-18T00:00:00+00:00</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://nostream.tech/news/news4.html</loc>
+  <lastmod>2026-08-18T00:00:00+00:00</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://nostream.tech/news/nclocknews.html</loc>
+  <lastmod>2026-08-18T00:00:00+00:00</lastmod>
+  <priority>0.50</priority>
 </url>
 <url>
   <loc>https://nostream.tech/privacy_policy.html</loc>

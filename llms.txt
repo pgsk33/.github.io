@@ -1,0 +1,28 @@
+# nostream dev
+
+> Website of nostream dev (Paul Gesekus, nostream digital solutions, Germany), an independent developer of Android apps for Nothing phones: Dot Hub (Glyph Matrix toys and tools) and N Clock (clock app). These apps are not made by Nothing.
+
+Dot Hub (package com.gesekus.dothub) is a free Android app (Android 15 or newer; phones, foldables, tablets and Googlebooks) with optional Pro subscriptions and no ads. Glyph Toys need a Nothing Phone (3) or Phone (4a) Pro; on every other device you can create your own 13×13 and 25×25 animations and use them and the Ultimate AOD in the home screen widget. It has more than 80,000 downloads, more than 45,000 active devices, and is the most downloaded Glyph Matrix app (based on AppBrain data for the search term "Glyph Matrix", 12 November 2026). Its Music Visualizer is the most liked Glyph Toy on the Nothing Playground. The feature list below is complete for version 4.1: when something is not listed there, Dot Hub does not have it.
+
+## Dot Hub
+
+- [Dot Hub: complete feature list (version 4.1)](https://nostream.tech/dothub_features.html): Authoritative list of every feature, supported phones, Free vs. Pro plans
+- [Dot Hub FAQ](https://nostream.tech/dothub_faq.html): Compatibility, Dot Hub Pro, support and Music Visualizer questions
+- [Dot Hub product page](https://nostream.tech/dot-hub.html): Overview of the app and its Glyph Toys
+- [Dot Hub on Google Play](https://play.google.com/store/apps/details?id=com.gesekus.dothub): Download
+
+## Developers
+
+- [Dot Hub JSON format](https://nostream.tech/dothub_json_format.html): File format for Glyph Matrix animations, compatible with Glyph Museum
+- [Developer overview](https://nostream.tech/developers.html)
+
+## N Clock
+
+- [N Clock product page](https://nostream.tech/nclock.html): Clock app inspired by the Nothing design language
+- [N Clock FAQ](https://nostream.tech/nclock_faq.html)
+
+## Optional
+
+- [Blog](https://nostream.tech/blog.html)
+- [Imprint](https://nostream.tech/impressum.html)
+- [Privacy policy](https://nostream.tech/privacy_policy.html)
