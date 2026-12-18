@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>10 Days 10 Features Challenge | nostream dev</title>
     <link rel="canonical" href="https://nostream.tech/news/news1.html">
+
+    <!-- Early redirect: web visitors (no ?platform=app) go straight to the
+         Dot Hub roadmap thread on the Nothing Community. The in-app news card
+         uses ?platform=app and is therefore exempt. -->
+    <script>
+        (function () {
+            if (new URLSearchParams(window.location.search).get('platform') !== 'app') {
+                window.location.replace('https://nothing.community/d/65834-dot-hub-roadmap-music-visualizer-20-out-now');
+            }
+        })();
+    </script>
     <meta name="theme-color" content="#f5f5f0" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
     <link rel="stylesheet" href="../nostream_new_n_design.css">
@@ -26,10 +37,10 @@
 
     <main>
         <div id="app-news-card" class="app-news-card" style="display: none;">
-            <img src="../images/Blog/DotHub4_0.webp" alt="Dot Hub 4.0" class="app-preview-image" style="object-fit: cover; object-position: center;">
+            <img src="../images/Blog/4_1_prev.png" alt="Dot Hub roadmap" class="app-preview-image" style="object-fit: cover; object-position: center;">
             <div class="app-card-content">
-                <h2>Dot Hub 4.0 is out now</h2>
-                <h3 style="font-size: 0.85rem; font-weight: 400; color: #cccccc; margin: 0.5rem 0 0 0; line-height: 1.4;">Discover what's new</h3>
+                <h2>Dot Hub Roadmap + 4.1 Patch Notes</h2>
+                <h3 style="font-size: 0.85rem; font-weight: 400; color: #cccccc; margin: 0.5rem 0 0 0; line-height: 1.4;">See what's coming next</h3>
             </div>
         </div>
 
